@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRAKZ BOT DASHBOARD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background: #0a0a0b; color: white; font-family: sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .gradient-text { background: linear-gradient(135deg, #3b82f6, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+    <div class="max-w-md w-full glass p-10 rounded-[3rem] text-center border-blue-500/30 border">
+        <img src="https://cos-aigc-default.agnes-ai.com/agnes/chat_attachment/5bf38599-fe85-478d-86e3-35b47472f010/1778718138_14d1ff21.png" class="w-24 h-24 rounded-2xl mx-auto mb-6 border-2 border-blue-500 shadow-2xl">
+        <h1 class="text-3xl font-black mb-2 tracking-tighter uppercase italic">DRAKZ <span class="gradient-text">BOT</span></h1>
+        <p class="text-gray-400 text-xs mb-8">Scan QR di bawah untuk mengaktifkan 1000+ fitur</p>
+
+        <div id="qr-container" class="bg-white p-4 rounded-3xl inline-block shadow-2xl mb-8">
+            <img id="qr-image" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=Sedang_Memuat..." class="w-48 h-48">
+            <div id="success-icon" class="hidden flex flex-col items-center justify-center w-48 h-48 bg-green-500 rounded-xl">
+                <i class="fa-solid fa-circle-check text-6xl text-white mb-2"></i>
+                <p class="text-white font-bold text-xs">TERHUBUNG!</p>
+            </div>
+        </div>
+
+        <div id="status-text" class="text-sm font-bold text-blue-500 uppercase tracking-widest">Menunggu Server...</div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script>
+        const socket = io();
+        socket.on('qr', (data) => {
+            if (data === 'connected') {
+                document.getElementById('qr-image').classList.add('hidden');
+                document.getElementById('success-icon').classList.remove('hidden');
+                document.getElementById('status-text').innerText = "DRAKZ BOT ONLINE!";
+                document.getElementById('status-text').classList.replace('text-blue-500', 'text-green-500');
+            } else {
+                document.getElementById('qr-image').src = data;
+                document.getElementById('status-text').innerText = "SILAHKAN SCAN QR";
+            }
+        });
+    </script>
+</body>
+</html>
